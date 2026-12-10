@@ -1,0 +1,34 @@
+### TORSION are the atoms that will be rotated via bond torsion
+### PIVOT_TAIL is the atom that serves as origin for the pivot vector; this atom is not involved in the rotation
+### PIVOT_HEAD is the atom that serves as the head for the pivot vector; this atom serves as origin for the rotation vectors
+### ROTATE indicates three values: minimum rotation (degrees), maximum rotation (degress) and number of rotations to sample
+
+TORSION resid 1 and not name O3'
+    PIVOT_TAIL resid 1 and name O3'
+    PIVOT_HEAD resid 1 and name C3'
+    ROTATE 0 360 100
+
+TORSION resid 1
+    PIVOT_TAIL resid 2 and name P
+    PIVOT_HEAD resid 1 and name O3'
+    ROTATE 0 360 100
+
+TORSION resid 1 or (resid 2 and name P OP1 OP2)
+    PIVOT_TAIL resid 2 and name O5'
+    PIVOT_HEAD resid 2 and name P
+    ROTATE 0 360 100
+
+TORSION resid 1 or (resid 2 and name P OP1 OP2 O5')
+    PIVOT_TAIL resid 2 and name C5'
+    PIVOT_HEAD resid 2 and name O5'
+    ROTATE 0 360 100
+
+TORSION resid 1 or (resid 2 and name P OP1 OP2 O5' C5' H5' H5'')
+    PIVOT_TAIL resid 2 and name C4'
+    PIVOT_HEAD resid 2 and name C5'
+    ROTATE 0 360 100
+
+TORSION resid 2 and name N1 C2 O2 N3 C4 O4 C5 C6 H3 H5 H6
+    PIVOT_TAIL resid 2 and name C1'
+    PIVOT_HEAD resid 2 and name N1
+    ROTATE 0 360 100
