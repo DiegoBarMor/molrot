@@ -6,4 +6,4 @@ set -eu
 # pip install build twine
 python3 -m build
 twine upload dist/*
-rm -rf build dist molrot.egg-info
+rm -rf build dist molrotate.egg-info

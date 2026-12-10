@@ -3,6 +3,6 @@ set -eu
 
 ### Re-install the package locally
 
-pip uninstall molrot -y || true
+pip uninstall molrotate -y || true
 pip install .
-rm -rf build molrot.egg-info
+rm -rf build molrotate.egg-info

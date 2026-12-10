@@ -1,7 +1,7 @@
 import re
 from pathlib import Path
 
-import molrot as mr
+import molrotate as mr
 
 # //////////////////////////////////////////////////////////////////////////////
 class Instruction:

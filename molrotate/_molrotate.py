@@ -2,7 +2,7 @@ import numpy as np
 import MDAnalysis as mda
 from pathlib import Path
 
-import molrot as mr
+import molrotate as mr
 
 # //////////////////////////////////////////////////////////////////////////////
 class MolRotate:

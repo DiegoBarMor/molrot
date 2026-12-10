@@ -2,10 +2,10 @@ from setuptools import setup, find_packages
 from pathlib import Path
 
 __version__: str
-exec(Path("molrot/_version.py").read_text())
+exec(Path("molrotate/_version.py").read_text())
 
 setup(
-    name="molrot",
+    name="molrotate",
     version=__version__,
     description="",
     keywords="",
@@ -13,13 +13,13 @@ setup(
     long_description_content_type="text/markdown",
     author="DiegoBarMor",
     author_email="diegobarmor42@gmail.com",
-    url="https://github.com/diegobarmor/molrot",
+    url="https://github.com/diegobarmor/molrotate",
     license="MIT",
     packages=find_packages(),
     install_requires=["MDAnalysis==2.10.0"],
     entry_points={
         "console_scripts": [
-            "molrot=molrot.__main__:main",
+            "molrotate=molrotate.__main__:main",
         ],
     },
     classifiers=[
