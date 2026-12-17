@@ -16,6 +16,11 @@ setup(
     url="https://github.com/diegobarmor/molrotate",
     license="MIT",
     packages=find_packages(),
+    package_data={
+        "molrotate": [
+            "_ui/fy_rules.fyr", "_ui/fy_help.fyh",
+        ],
+    },
     install_requires=[
         "MDAnalysis==2.10.0",
         "freyacli==0.5.1",
