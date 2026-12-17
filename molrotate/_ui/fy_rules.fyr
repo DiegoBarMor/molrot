@@ -1,0 +1,5 @@
+@rot
+    path_struct[]1.PATH
+    path_rot[]1.PATH
+    ~path_out[o,out]1.PATH
+!@

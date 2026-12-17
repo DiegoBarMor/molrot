@@ -1,12 +1,12 @@
 import numpy as np
-import MDAnalysis as mda
 from pathlib import Path
 
+import molutils as mu
 import molrotate as mr
 
 # //////////////////////////////////////////////////////////////////////////////
 class MolRotate:
-    def __init__(self, universe: mda.Universe, rot_instrs: list[mr.Instruction]):
+    def __init__(self, universe, rot_instrs: list[mr.Instruction]):
         self.name: str = "Unnamed"
         self.universe = universe
         self.rot_instrs = rot_instrs
@@ -15,7 +15,7 @@ class MolRotate:
     # ------------------------------------------------------------------------------
     @classmethod
     def read_files(cls, path_pdb: Path, path_rot: Path):
-        u = mda.Universe(str(path_pdb))
+        u = mu.MDAUtils.create_universe_quiet(path_pdb)
         rot_instrs = mr.Instruction.load_rot(path_rot)
         obj = cls(u, rot_instrs)
         obj.name = Path(path_pdb).name
@@ -24,6 +24,7 @@ class MolRotate:
 
     # ------------------------------------------------------------------------------
     def rotate_bonds(self, path_out: Path):
+        import MDAnalysis as mda
         natoms = len(self.universe.atoms)
         with mda.Writer(str(path_out), natoms) as writer:
             for instr in self.rot_instrs:

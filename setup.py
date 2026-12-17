@@ -16,7 +16,11 @@ setup(
     url="https://github.com/diegobarmor/molrotate",
     license="MIT",
     packages=find_packages(),
-    install_requires=["MDAnalysis==2.10.0"],
+    install_requires=[
+        "MDAnalysis==2.10.0",
+        "freyacli==0.5.1",
+        "molutils==0.7.1",
+    ],
     entry_points={
         "console_scripts": [
             "molrotate=molrotate.__main__:main",
